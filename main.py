@@ -42,6 +42,11 @@ def _bitset(rows, r, c):
     n = len(s)
     start = s.find(b'S')
     end = s.find(b'E')
+    if start < 0 or end < 0:
+        return -1
+    # Wrap safety: every row ends in a '#' padding cell (w = c + 1) and the
+    # walkable mask p is 0 on walls, so a bit shifted across a row boundary
+    # always lands on a wall and is ANDed out -- no column mask needed.
     p = int(s.translate(_TR), 2)
     f = 1 << (n - 1 - start)
     tgt = 1 << (n - 1 - end)
@@ -67,6 +72,8 @@ def _classic(rows, r, c):
     grid = bytes(grid)
     s = grid.find(b'S')
     e = grid.find(b'E')
+    if s < 0 or e < 0:
+        return -1
     vis = bytearray(len(grid))
     vis[s] = 1
     frontier = [s]
