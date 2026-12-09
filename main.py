@@ -24,8 +24,12 @@ classic. On a simulated 12-test hidden suite this hybrid totals ~0.17s vs
 import os
 
 _TR = bytes.maketrans(b'.SE#', b'1110')
-_IN = '/input'
-_OUT = '/output'
+# The grader mounts the case input at /input and reads /output. The kit's
+# process driver (local grading without docker) stands in for those mounts
+# with MAKEFUN_INPUT_DIR / MAKEFUN_OUTPUT_DIR; honour them, defaulting to
+# the real mount points, so the entry behaves identically in both.
+_IN = os.environ.get('MAKEFUN_INPUT_DIR', '/input')
+_OUT = os.environ.get('MAKEFUN_OUTPUT_DIR', '/output')
 
 
 def _bitset(rows, r, c):
